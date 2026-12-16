@@ -326,12 +326,17 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
   Widget _buildAllTicketsTab() {
     final filtered = _tickets.where((t) {
       final matchesStatus = _filterStatus == 'All' || t['status'] == _filterStatus;
-      final q = _searchQuery.toLowerCase();
-      final matchesSearch = t['id'].toString().contains(q) ||
-          (t['student_id'] ?? '').toString().toLowerCase().contains(q) ||
-          (t['block'] ?? '').toString().toLowerCase().contains(q) ||
-          (t['room'] ?? '').toString().toLowerCase().contains(q);
-      return matchesStatus && matchesSearch;
+      final q = _searchQuery.trim().toLowerCase();
+      if (q.isEmpty) return matchesStatus;
+
+      final ticketLabel = 'ticket #${t['id']}';
+      final matchesTicket = t['id'].toString().toLowerCase().contains(q) ||
+          ticketLabel.contains(q);
+      final matchesStudent = (t['student_id'] ?? '').toString().toLowerCase().contains(q);
+      final matchesLocation = '${t['block'] ?? ''} ${t['room'] ?? ''}'.toLowerCase().contains(q);
+      final matchesCategory = (t['category'] ?? '').toString().toLowerCase().contains(q);
+
+      return matchesStatus && (matchesTicket || matchesStudent || matchesLocation || matchesCategory);
     }).toList();
 
     return Padding(

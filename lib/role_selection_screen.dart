@@ -53,11 +53,11 @@ class RoleSelectionScreen extends StatelessWidget {
                   ],
                 ),
                 padding: const EdgeInsets.all(6),
-                child: Image.network(
-                  'https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Tunku_Abdul_Rahman_University_of_Management_and_Technology_Logo.png/220px-Tunku_Abdul_Rahman_University_of_Management_and_Technology_Logo.png',
-                  fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => CustomPaint(
-                    painter: _CampusCrestPainter(),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.asset(
+                    'assets/logo.jpg',
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),
@@ -226,46 +226,4 @@ class RoleSelectionScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-class _CampusCrestPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-
-    final shieldPath = Path()
-      ..moveTo(w * 0.1, h * 0.08)
-      ..lineTo(w * 0.9, h * 0.08)
-      ..lineTo(w * 0.9, h * 0.55)
-      ..quadraticBezierTo(w * 0.9, h * 0.85, w * 0.5, h * 0.95)
-      ..quadraticBezierTo(w * 0.1, h * 0.85, w * 0.1, h * 0.55)
-      ..close();
-
-    final bluePaint = Paint()..color = const Color(0xFF0088CE);
-    canvas.drawPath(shieldPath, bluePaint);
-
-    canvas.save();
-    canvas.clipPath(shieldPath);
-    final redPaint = Paint()..color = const Color(0xFFC8102E);
-    canvas.drawRect(Rect.fromLTWH(0, 0, w, h * 0.34), redPaint);
-    canvas.restore();
-
-    final borderPaint = Paint()
-      ..color = const Color(0xFF14346B)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5;
-    canvas.drawPath(shieldPath, borderPaint);
-
-    final goldPaint = Paint()..color = const Color(0xFFF5B800);
-    canvas.drawCircle(Offset(w * 0.38, h * 0.56), w * 0.13, goldPaint);
-    canvas.drawCircle(Offset(w * 0.62, h * 0.56), w * 0.13, goldPaint);
-    canvas.drawRect(Rect.fromLTWH(w * 0.47, h * 0.22, w * 0.06, h * 0.42), goldPaint);
-
-    final flowerPaint = Paint()..color = const Color(0xFFC8102E);
-    canvas.drawCircle(Offset(w * 0.5, h * 0.77), w * 0.09, flowerPaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

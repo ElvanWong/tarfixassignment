@@ -6,7 +6,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
     url: 'https://qlwgbktdsdyfeminucrs.supabase.co',
-    anonKey: 'sb_secret_lNZDgbyrXemmkWLaPKi6cQ_JaYxlBee',
+    anonKey: 'sb_publishable_0Hp_J9ggpI5QzjPSYsM6Ug_6q7zeW_d',
   );
   runApp(const TarFixApp());
 }

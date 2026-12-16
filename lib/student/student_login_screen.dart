@@ -100,10 +100,12 @@ class _StudentLoginScreenState extends State<StudentLoginScreen> {
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: const Color(0xFFE2E8F0)),
                       ),
-                      child: Image.network(
-                        'https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Tunku_Abdul_Rahman_University_of_Management_and_Technology_Logo.png/220px-Tunku_Abdul_Rahman_University_of_Management_and_Technology_Logo.png',
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => const Icon(Icons.shield, color: Color(0xFF14346B)),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(6),
+                        child: Image.asset(
+                          'assets/logo.jpg',
+                          fit: BoxFit.contain,
+                        ),
                       ),
                     ),
                   ),
